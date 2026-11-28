@@ -1,5 +1,5 @@
 from __future__ import annotations
-import json, os, re, sqlite3, threading, urllib.request, urllib.error
+import json, os, re, shutil, sqlite3, threading, urllib.request, urllib.error
 from collections import Counter, defaultdict
 from datetime import datetime, date, timedelta
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -24,7 +24,8 @@ def _load_dotenv():
                     DOTENV_REPORT.append(f'{k}: ' + ('EMPTY in .env' if not v else ('ignored, shell already has it' if os.environ.get(k) else f'loaded ({len(v)} chars)')))
                 if v and not os.environ.get(k): os.environ[k] = v
 _load_dotenv()
-DB_PATH = Path(os.environ.get('CAMPUSFEST_DB', ROOT / 'growth_center.sqlite3'))
+_default_db = '/tmp/growth_center.sqlite3' if os.environ.get('VERCEL') else ROOT / 'growth_center.sqlite3'
+DB_PATH = Path(os.environ.get('CAMPUSFEST_DB') or _default_db)
 HOST = os.environ.get('HOST', '0.0.0.0' if os.environ.get('PORT') else '127.0.0.1')  # hosted platforms set PORT and need 0.0.0.0
 PORT = int(os.environ.get('PORT', '8000'))
 GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '').strip()
@@ -196,7 +197,9 @@ TABLES = {
 def now_iso():
     return datetime.now().isoformat(timespec='seconds')
 
-def connect(path: Path | str = DB_PATH):
+def connect(path: Path | str | None = None):
+    if path is None:
+        path = DB_PATH
     conn = sqlite3.connect(str(path), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute('PRAGMA foreign_keys=ON')
@@ -258,13 +261,22 @@ def _seed_tasks(conn):
     conn.executemany('''INSERT INTO tasks(title,campaign_id,owner,due_date,status,priority,source,created_by,description,created_at)
                         VALUES(?,?,?,?,?,?,?,?,?,?)''', [(*r, now_iso()) for r in rows])
 
-def setup_db(path: Path | str = DB_PATH, reset=False):
+def setup_db(path: Path | str | None = None, reset=False):
+    if path is None:
+        path = DB_PATH
     conn = connect(path)
     conn.executescript(SCHEMA)
     if reset or not conn.execute('SELECT COUNT(*) AS n FROM campaigns').fetchone()['n']:
         clean_seed(conn)
     conn.commit()
     return conn
+
+if os.environ.get('VERCEL'):
+    _seed_file = ROOT / 'seed' / 'growth_center_seed.sqlite3'
+    if not DB_PATH.exists() and _seed_file.exists():
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(_seed_file, DB_PATH)
+    setup_db(DB_PATH).close()
 
 
 def as_date(value):
