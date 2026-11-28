@@ -1,6 +1,10 @@
 {
   "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
   "functions": {
-    "api/index.py": { "includeFiles": "{static,data,seed}/**", "maxDuration": 60 }
+    "api/index.py": {
+      "runtime": "python3.12",
+      "includeFiles": "{static,data,seed}/**",
+      "maxDuration": 60
+    }
   }
 }
