@@ -1,0 +1,18 @@
+# Render Blueprint: New > Blueprint > pick this repo. Add your key in the dashboard (it is never stored in git).
+services:
+  - type: web
+    name: campusfest-growth-center
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: GEMINI_THINKING_LEVEL
+        value: medium

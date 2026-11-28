@@ -1,0 +1,8 @@
+tests/
+outputs/
+node_modules/
+*.pptx
+build_deck.js
+.env
+growth_center.sqlite3*
+__pycache__/

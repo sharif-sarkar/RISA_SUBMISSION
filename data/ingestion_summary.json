@@ -1,0 +1,38 @@
+{
+  "source": "Attendee Dataset.xlsx",
+  "event": {
+    "event_name": "CampusFest 2025",
+    "history_start": "2025-01-15",
+    "history_end": "2025-04-20",
+    "event_starts_at": "2025-04-12T10:00:00",
+    "event_ends_at": "2025-04-13T20:00:00",
+    "timezone": "Asia/Kolkata",
+    "currency": "INR",
+    "fictional": true
+  },
+  "source_rows_cleaned": {
+    "events": 1,
+    "targets": 2,
+    "campaigns": 7,
+    "daily_marketing": 481,
+    "people": 3685,
+    "interactions": 11650,
+    "registrations": 2840,
+    "registration_history": 5907,
+    "checkins": 3370
+  },
+  "duplicate_rows_removed": {
+    "events": 0,
+    "targets": 0,
+    "campaigns": 0,
+    "daily_marketing": 2,
+    "people": 0,
+    "interactions": 0,
+    "registrations": 0,
+    "registration_history": 4,
+    "checkins": 20
+  },
+  "sponsor_activations_included": 3,
+  "attribution_definition": "People.first_campaign_id (first touch)",
+  "reach_caveat": "reported_reach and impressions are platform-level, non-unique counts"
+}

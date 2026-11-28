@@ -1,0 +1,35 @@
+[
+  {
+    "brand_name": "Beardo",
+    "opportunity_name": "Beardo festival partnership",
+    "attendee_campaign_name": "Creator Partners",
+    "activation_note": "Sponsor-supported attendee campaign activation. This link records an association; it does not establish incremental visitor impact.",
+    "linked_at": "2025-03-10T12:00:00",
+    "activation_id": "L001",
+    "brand_id": "A001",
+    "opportunity_id": "O001",
+    "attendee_campaign_id": "C03"
+  },
+  {
+    "brand_name": "Mosaic Mobility",
+    "opportunity_name": "Mosaic Mobility festival partnership",
+    "attendee_campaign_name": "College Partnerships",
+    "activation_note": "Sponsor-supported attendee campaign activation. This link records an association; it does not establish incremental visitor impact.",
+    "linked_at": "2025-04-03T12:00:00",
+    "activation_id": "L002",
+    "brand_id": "A003",
+    "opportunity_id": "O004",
+    "attendee_campaign_id": "C04"
+  },
+  {
+    "brand_name": "Maple Devices",
+    "opportunity_name": "Maple Devices festival partnership",
+    "attendee_campaign_name": "Community Groups",
+    "activation_note": "Sponsor-supported attendee campaign activation. This link records an association; it does not establish incremental visitor impact.",
+    "linked_at": "2025-03-02T12:00:00",
+    "activation_id": "L003",
+    "brand_id": "A006",
+    "opportunity_id": "O007",
+    "attendee_campaign_id": "C07"
+  }
+]

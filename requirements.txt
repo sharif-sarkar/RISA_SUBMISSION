@@ -1,0 +1,2 @@
+# The local Growth Center uses only the Python standard library.
+# Optional deck rebuild: Node.js + pptxgenjs (not needed to run the web app).

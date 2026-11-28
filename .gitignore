@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+growth_center.sqlite3
+growth_center.sqlite3-wal
+growth_center.sqlite3-shm
+node_modules/

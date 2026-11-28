@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#101c35" />
+  <title>CampusFest Growth Center</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">CF</div><div><strong>CampusFest</strong><span>GROWTH CENTER</span></div></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <div class="event-switch"><span class="event-dot"></span><div><strong>CampusFest 2027</strong><small>Bengaluru · Plan workspace</small></div><span class="chevron">⌄</span></div>
+      <nav class="nav-list" aria-label="Primary navigation">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-link" data-page="diagnostics"><span class="nav-icon">⌁</span>Campaign diagnostics</button>
+        <button class="nav-link" data-page="allocator"><span class="nav-icon">◒</span>Budget allocator</button>
+        <button class="nav-link" data-page="execution"><span class="nav-icon">☷</span>Execution</button>
+        <button class="nav-link" data-page="experiments"><span class="nav-icon">◈</span>Experiments & thresholds</button>
+        <button class="nav-link" data-page="analyst"><span class="nav-icon">✳</span>AI growth analyst</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="baseline-card"><div class="baseline-head"><span class="tiny-dot"></span> 2025 BASELINE LOCKED</div><p>Source workbook cleaned and held immutable. All edits apply to the 2026 plan layer.</p><span id="sidebarRecords">—</span></div>
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>Settings & data</button>
+        <div class="profile-row"><div class="avatar">SH</div><div><strong>Sharif Hossain Sarkar</strong><small>Growth owner</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Growth workspace</span><b>/</b><strong id="crumb">Overview</strong></div>
+        <div class="top-actions"><span class="status-live"><i></i> Live data</span><button class="icon-btn" id="openChat" title="Open AI analyst">✳</button><button class="btn btn-soft" id="resetBtn">↺ Reset baseline</button><div class="top-avatar">SH</div></div>
+      </header>
+      <section class="page-wrap">
+        <div class="page-heading">
+          <div><div class="eyebrow" id="eyebrow">MEASURE · 2025 ACTUALS + 2027 PLAN</div><h1 id="pageTitle">Growth overview</h1><p id="pageSubtitle">See how the historical attendee funnel informs the next edition’s growth plan.</p></div>
+          <div class="filter-bar"><label>Baseline window<select id="dateFilter"><option value="all">Full period · 15 Jan–20 Apr 2025</option><option value="Q1">15 Jan–28 Feb 2025</option><option value="Q2">1 Mar–20 Apr 2025</option></select></label><label>Campaign<select id="campaignFilter"><option value="all">All campaigns</option></select></label></div>
+        </div>
+        <div id="pageContent" aria-live="polite"></div>
+        <footer class="page-footer"><span>CampusFest Growth Center · Demo dataset</span><span>First-touch attribution · People.first_campaign_id</span></footer>
+      </section>
+    </main>
+
+    <aside class="ai-panel" id="aiPanel">
+      <div class="ai-header"><div class="ai-title"><div class="ai-symbol">✳</div><div><strong>Growth Analyst</strong><small><i></i> Connected to live workspace</small></div></div><div class="ai-controls"><button id="expandChat" class="icon-btn" title="Open full chat">↗</button><button id="closeChat" class="icon-btn" title="Collapse chat">×</button></div></div>
+      <div class="ai-context"><span class="context-icon">⌘</span><div><strong>Using current campaign data</strong><small>Metrics, budgets, tasks and thresholds</small></div><span class="context-live">LIVE</span></div>
+      <div class="chat-scroll" id="chatMessages"><div class="welcome-card"><div class="welcome-icon">✳</div><strong>Your growth copilot is ready.</strong><p>Ask about funnel performance, diagnose bottlenecks, model a budget shift, or turn a recommendation into trackable tasks.</p><div class="suggestions"><button data-prompt="Which campaigns are underperforming and why?">Which campaigns need attention?</button><button data-prompt="If I move ₹30k from Paid Social to College Partnerships, what happens?">Model a ₹30k budget shift</button><button data-prompt="Which colleges did our attendees come from?">Can we see attendee colleges?</button></div></div></div>
+      <div class="demo-strip"><div><strong>Guided workflow</strong><small>Try the complete six-step demo</small></div><button id="runDemo" class="btn btn-outline btn-small">Run demo <span>→</span></button></div>
+      <form id="chatForm" class="chat-compose"><textarea id="chatInput" rows="1" placeholder="Ask a question about your growth data…"></textarea><button type="submit" aria-label="Send message" id="sendBtn">↑</button><div class="compose-note">Answers cite source tables · Write actions require confirmation</div></form>
+    </aside>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modalRoot"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
