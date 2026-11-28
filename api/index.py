@@ -18,6 +18,10 @@ if not _db.exists() and _seed.exists():
 
 import app as growth_center  # the project's app.py (imported after the env vars above are set)
 
+# Patch DB_PATH on the module so connect() with no args uses /tmp (writable on Vercel).
+# DB_PATH is computed at module-import time from os.environ, but we patch it here to be safe.
+growth_center.DB_PATH = _db
+
 growth_center.setup_db(_db).close()  # creates/migrates tables; seeds from JSON only if the DB is empty
 
 _HOP = {'connection', 'transfer-encoding', 'keep-alive'}
